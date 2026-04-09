@@ -1,0 +1,294 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechCode Forum - Global Developer Community</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; overflow-x: hidden; }
+        
+        /* Welcome Screen */
+        #welcome-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #4338ca 0%, #1e1b4b 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .logo-container { animation: pulse-ring 2s infinite; }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.6; }
+        }
+
+        .welcome-text {
+            background: linear-gradient(to right, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.8s forwards 0.5s;
+        }
+
+        @keyframes slideUp { to { transform: translateY(0); opacity: 1; } }
+        
+        .forum-card, .platform-card, .help-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid transparent; }
+        .forum-card:hover, .platform-card:hover, .help-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: #e0e7ff;
+            background-color: white;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        /* Success Animation */
+        .checkmark-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #4ade80;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes scaleIn { from { transform: scale(0); } to { transform: scale(1); } }
+    </style>
+</head>
+<body class="opacity-0 transition-opacity duration-1000" id="main-body">
+
+    <div id="welcome-screen">
+        <div class="logo-container mb-6">
+            <i class="fas fa-terminal text-6xl text-white"></i>
+        </div>
+        <h1 class="welcome-text text-3xl md:text-5xl uppercase text-center px-4">TechCode Forum</h1>
+        <div class="w-48 h-1 bg-white/20 mt-6 rounded-full overflow-hidden">
+            <div class="h-full bg-indigo-400 animate-[loading_2s_ease-in-out_infinite] w-full"></div>
+        </div>
+    </div>
+
+    <nav class="bg-indigo-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="location.reload()">
+                <i class="fas fa-code text-2xl"></i>
+                <span class="text-xl font-bold tracking-tight">TechCode Forum</span>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <div class="hidden lg:flex space-x-6 items-center">
+                    <a href="#home" class="hover:text-indigo-200 transition">Home</a>
+                    <a href="#feed" class="hover:text-indigo-200 transition">Topics</a>
+                    <a href="#best-platforms" class="hover:text-indigo-200 transition">Platforms</a>
+                    <a href="#help" class="hover:text-indigo-200 transition">Help</a>
+                    <a href="#contact" class="hover:text-indigo-200 transition">Contact</a>
+                </div>
+                <button id="loginBtn" onclick="toggleModal('loginModal')" class="bg-indigo-500 hover:bg-indigo-600 px-5 py-2 rounded-full text-sm font-bold transition shadow-md">Login</button>
+                <div id="profileBtn" onclick="toggleModal('profileModal')" class="hidden flex items-center space-x-2 cursor-pointer bg-white/10 p-1 pr-4 rounded-full hover:bg-white/20 transition">
+                    <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center font-bold text-sm">U</div>
+                    <span class="text-sm font-bold">My Profile</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="bg-indigo-900 text-white py-20 px-4 text-center relative overflow-hidden">
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6">Learn. Code. <span class="text-indigo-400">Deploy.</span></h1>
+            <p class="text-indigo-200 text-lg mb-10 max-w-2xl mx-auto italic">"Building the future, one line of code at a time."</p>
+            <div class="max-w-xl mx-auto flex shadow-2xl rounded-2xl overflow-hidden bg-white">
+                <input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="Search topics, platforms or tags..." class="w-full px-6 py-4 text-gray-800 focus:outline-none">
+                <button class="bg-orange-500 hover:bg-orange-600 px-8 py-4 text-white"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <section id="best-platforms" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-black text-gray-900 mb-2 uppercase tracking-tight">Recommended Tools</h2>
+                <p class="text-gray-500">The most efficient platforms for modern developers.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="platform-card bg-gray-50 p-6 rounded-[2rem] cursor-pointer" onclick="showPlatformDetails('vscode')">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4 shadow-sm"><i class="fas fa-desktop"></i></div>
+                    <h3 class="text-lg font-bold mb-1">VS Code</h3>
+                    <p class="text-xs text-gray-500 mb-4">Desktop Powerhouse</p>
+                    <span class="text-indigo-600 text-xs font-bold uppercase tracking-widest">View Details <i class="fas fa-arrow-right ml-1"></i></span>
+                </div>
+                <div class="platform-card bg-gray-50 p-6 rounded-[2rem] cursor-pointer" onclick="showPlatformDetails('acode')">
+                    <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center text-xl mb-4 shadow-sm"><i class="fas fa-mobile-alt"></i></div>
+                    <h3 class="text-lg font-bold mb-1">Acode Editor</h3>
+                    <p class="text-xs text-gray-500 mb-4">Mobile Coding King</p>
+                    <span class="text-indigo-600 text-xs font-bold uppercase tracking-widest">View Details <i class="fas fa-arrow-right ml-1"></i></span>
+                </div>
+                <div class="platform-card bg-gray-50 p-6 rounded-[2rem] cursor-pointer" onclick="showPlatformDetails('firefox')">
+                    <div class="w-12 h-12 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center text-xl mb-4 shadow-sm"><i class="fab fa-firefox-browser"></i></div>
+                    <h3 class="text-lg font-bold mb-1">Firefox</h3>
+                    <p class="text-xs text-gray-500 mb-4">Best Browser for Devs</p>
+                    <span class="text-indigo-600 text-xs font-bold uppercase tracking-widest">View Details <i class="fas fa-arrow-right ml-1"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="feed" class="container mx-auto px-4 py-12">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-2xl font-bold text-gray-800">Trending Discussions</h2>
+            <button onclick="toggleModal('infoFormModal')" class="bg-indigo-600 text-white px-6 py-2.5 rounded-xl font-bold shadow-xl hover:bg-indigo-700 transition">Register Now</button>
+        </div>
+
+        <div id="postsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <article class="forum-card bg-white p-6 rounded-[2rem] shadow-sm cursor-pointer" onclick="showContentModal('Best Mobile IDE for 2024?', 'Mobile development is growing fast. Acode offers a near-VS Code experience on Android, while Termux allows you to run actual Linux environments.')">
+                <span class="bg-orange-100 text-orange-700 text-[10px] font-black px-3 py-1 rounded-full uppercase mb-4 inline-block">Mobile Dev</span>
+                <h3 class="text-xl font-bold text-gray-900 mb-2 line-clamp-1">Best Mobile IDE for 2024?</h3>
+                <p class="text-gray-500 line-clamp-2">Exploring options for full-stack development on Android devices.</p>
+                <div class="flex items-center mt-6 pt-4 border-t border-gray-50 justify-between">
+                    <span class="font-bold text-gray-700 text-sm">CodeHunter</span>
+                    <div class="text-gray-400 text-xs"><i class="far fa-comment-alt mr-1"></i> 32</div>
+                </div>
+            </article>
+
+            <article class="forum-card bg-white p-6 rounded-[2rem] shadow-sm cursor-pointer" onclick="showContentModal('AI in Web Development', 'AI tools like GitHub Copilot and ChatGPT are changing how we code. They can generate boilerplate and even fix complex bugs.')">
+                <span class="bg-purple-100 text-purple-700 text-[10px] font-black px-3 py-1 rounded-full uppercase mb-4 inline-block">Artificial Intelligence</span>
+                <h3 class="text-xl font-bold text-gray-900 mb-2 line-clamp-1">AI in Web Development</h3>
+                <p class="text-gray-500 line-clamp-2">Discussion about the impact of tools like Copilot and ChatGPT.</p>
+                <div class="flex items-center mt-6 pt-4 border-t border-gray-50 justify-between">
+                    <span class="font-bold text-gray-700 text-sm">FutureDev</span>
+                    <div class="text-gray-400 text-xs"><i class="far fa-comment-alt mr-1"></i> 156</div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <section id="help" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-black text-gray-900 mb-2 uppercase tracking-tight">Help Center</h2>
+                <p class="text-gray-500">Find answers and support for your developer journey.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="help-card bg-white p-8 rounded-[2rem] shadow-sm text-center cursor-pointer" onclick="showContentModal('Community Guidelines', '1. Be respectful.\n2. No spam.\n3. Share knowledge.\n4. Stay on topic.')">
+                    <i class="fas fa-book-open text-indigo-600 text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3">Guidelines</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Community rules and best practices for our forum.</p>
+                </div>
+                <div class="help-card bg-white p-8 rounded-[2rem] shadow-sm text-center cursor-pointer" onclick="showContentModal('Privacy Policy', 'We value your privacy. Your personal information is encrypted and never shared with third parties.')">
+                    <i class="fas fa-shield-alt text-indigo-600 text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3">Privacy</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">How we protect your data and identity online.</p>
+                </div>
+                <div class="help-card bg-white p-8 rounded-[2rem] shadow-sm text-center cursor-pointer" onclick="showContentModal('Frequently Asked Questions', 'Q: How to reset password?\nA: Go to settings.\n\nQ: How to post?\nA: Register first.')">
+                    <i class="fas fa-question-circle text-indigo-600 text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3">FAQs</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Most commonly asked questions by our members.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-16 bg-indigo-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-black mb-6 uppercase">Get in Touch</h2>
+                    <p class="text-indigo-200 mb-8 text-lg">Facing issues? Reach out to our team.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4 cursor-pointer" onclick="showContentModal('Email Contact', 'Email us at support@techcode.com')">
+                            <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center"><i class="fas fa-envelope text-indigo-400"></i></div>
+                            <div><p class="font-bold">support@techcode.com</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-[2.5rem] p-8 text-gray-900">
+                    <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <input type="text" id="contactName" placeholder="Full Name" required class="w-full px-5 py-3 rounded-xl bg-gray-50 border outline-none">
+                        <input type="email" id="contactEmail" placeholder="Email Address" required class="w-full px-5 py-3 rounded-xl bg-gray-50 border outline-none">
+                        <textarea id="contactMsg" placeholder="Message" rows="4" required class="w-full px-5 py-3 rounded-xl bg-gray-50 border outline-none"></textarea>
+                        <button type="submit" class="w-full bg-orange-500 text-white font-bold py-4 rounded-xl shadow-lg">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="contentModal" class="fixed inset-0 bg-indigo-900/60 backdrop-blur-md hidden z-[200] flex items-center justify-center px-4">
+        <div class="bg-white w-full max-w-lg rounded-[2.5rem] p-10 shadow-2xl relative">
+            <button onclick="toggleModal('contentModal')" class="absolute top-6 right-6 font-bold text-xl">&times;</button>
+            <h2 id="modalTitle" class="text-2xl font-black mb-4 uppercase">Title</h2>
+            <div id="modalBody" class="text-gray-600 whitespace-pre-line">Body text...</div>
+        </div>
+    </div>
+
+    <div id="infoFormModal" class="fixed inset-0 bg-indigo-900/60 backdrop-blur-md hidden z-[150] flex items-center justify-center px-4">
+        <div class="bg-white w-full max-w-xl rounded-[2.5rem] p-8 shadow-2xl overflow-y-auto max-h-[90vh] relative">
+            <button onclick="toggleModal('infoFormModal')" class="absolute top-6 right-6 font-bold text-xl">&times;</button>
+            <h2 class="text-2xl font-black mb-6 uppercase">Registration</h2>
+            <form id="regForm" onsubmit="handleRegistration(event)" class="space-y-4">
+                <input type="text" placeholder="Name *" required name="name" class="w-full px-5 py-3 rounded-xl bg-gray-50 border">
+                <input type="number" placeholder="Age *" required name="age" class="w-full px-5 py-3 rounded-xl bg-gray-50 border">
+                <input type="text" placeholder="Study Stream *" required name="stream" class="w-full px-5 py-3 rounded-xl bg-gray-50 border">
+                <input type="text" placeholder="Area *" required name="area" class="w-full px-5 py-3 rounded-xl bg-gray-50 border">
+                <select required name="interest" class="w-full px-5 py-3 rounded-xl bg-gray-50 border">
+                    <option value="">Select Interest</option>
+                    <option>Web Development</option>
+                    <option>AI/ML</option>
+                </select>
+                <input type="tel" placeholder="Contact *" required name="contact" class="w-full px-5 py-3 rounded-xl bg-gray-50 border">
+                <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-4 rounded-xl">Submit</button>
+            </form>
+            <div id="successState" class="hidden text-center py-10">
+                <div class="checkmark-circle"><i class="fas fa-check text-white text-3xl"></i></div>
+                <h3 class="text-3xl font-black">Thanks for Registration!</h3>
+                <button onclick="toggleModal('infoFormModal'); resetForm();" class="mt-8 text-indigo-600 font-bold">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="fixed inset-0 bg-indigo-900/60 hidden z-[120] flex items-center justify-center px-4">
+        <div class="bg-white w-full max-w-md rounded-[2.5rem] p-10 relative shadow-2xl">
+            <button onclick="toggleModal('loginModal')" class="absolute top-6 right-6 font-bold text-xl">&times;</button>
+            <h2 class="text-2xl font-black mb-6 text-center uppercase">Login</h2>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <input type="text" placeholder="Username" required class="w-full px-5 py-3.5 rounded-2xl bg-gray-50 border">
+                <input type="password" placeholder="Password" required class="w-full px-5 py-3.5 rounded-2xl bg-gray-50 border">
+                <button class="w-full bg-indigo-600 text-white font-bold py-4 rounded-2xl">Log In</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="profileModal" class="fixed inset-0 bg-indigo-900/60 hidden z-[120] flex items-center justify-center px-4">
+        <div class="bg-white w-full max-w-md rounded-[2.5rem] p-10 relative text-center shadow-2xl">
+            <button onclick="toggleModal('profileModal')" class="absolute top-6 right-6 font-bold text-xl">&times;</button>
+            <div class="w-20 h-20 bg-orange-500 rounded-full flex items-center justify-center text-white text-3xl font-black mx-auto mb-4">U</div>
+            <h2 id="profName" class="text-2xl font-black">User</h2>
+            <p id="profStream" class="text-indigo-600 italic">Student</p>
+            <div class="mt-4 text-left bg-gray-50 p-4 rounded-xl space-y-2">
+                <p><strong>Age:</strong> <span id="profAge">--</span></p>
+                <p><strong>Location:</strong> <span id="profArea">--</span></p>
+                <p><strong>Interest:</strong> <span id="profInterest">--</span></p>
+            </div>
+            <button onclick="logout()" class="mt-6 text-red-500 font-bold">Logout</button>
+        </div>
+    </div>
+
+    <footer class="bg-white py-6 border-t text-center text-xs text-gray-400 font-black">© 2024 TECHCODE FORUM</footer>
+
+    <script>
+        let userData = { name: "Tech User", age: "--", stream: "Developer", area: "Not Set", interest: "Coding" };
+        window.onload = () => { setTimeout(() => { document.getElementById('welcome-screen').style.transform = 'translateY(-100%)'; document.getElementById('main-body').classList.remove('opacity-0'); }, 2000); };
+        function toggleModal(id) { document.getElementById(id).classList.toggle('hidden'); }
+        function showContentModal(title, body) { document.getElementById('modalTitle').innerText = title; document.getElementById('modalBody').innerText = body; toggleModal('contentModal');
